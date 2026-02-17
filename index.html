@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCSL AI Legislation — Health Use</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --text: #e6edf3;
+      --text-muted: #8b9eb5;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--surface2);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface2);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .topic-badge::before {
+      content: "Topic: ";
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    section {
+      margin-top: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.5rem 1rem;
+      background: var(--surface);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .state-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+
+    .state-label input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.65rem 1.5rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    .results-section {
+      margin-top: 2.5rem;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .results-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .results-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--surface2);
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255,255,255,.03);
+    }
+
+    .case-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .year {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .title {
+      max-width: 60ch;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 0.5rem 0;
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .spinner {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--surface2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-msg {
+      background: rgba(239,68,68,.12);
+      color: #fca5a5;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .states-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      th, td {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Legislation Database</h1>
+      <p class="subtitle">NCSL — filter by states, topic fixed to Health Use</p>
+      <span class="topic-badge">Health Use</span>
+    </header>
+
+    <section>
+      <h2 class="section-title">States (select one or more)</h2>
+      <div class="states-grid" id="states-grid">
+        {% for state in states %}
+        <label class="state-label">
+          <input type="checkbox" name="state" value="{{ state }}" checked>
+          <span>{{ state }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-search">Search NCSL</button>
+        <button type="button" class="btn btn-ghost" id="btn-select-all">Select all</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="results-header">
+        <h2 class="section-title">Results</h2>
+        <span class="results-count" id="results-count"></span>
+      </div>
+      <div id="results-container">
+        <div class="empty-state" id="empty-state">
+          <p>Select states and click <strong>Search NCSL</strong> to load case number, title, and year.</p>
+        </div>
+        <div class="results-table-wrap" id="results-table-wrap" style="display: none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Case #</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div class="loading" id="loading" style="display: none;">
+          <span class="spinner"></span>
+          <span>Scraping NCSL…</span>
+        </div>
+      </div>
+      <div id="error-container"></div>
+    </section>
+  </div>
+
+  <script>
+    const statesGrid = document.getElementById('states-grid');
+    const btnSearch = document.getElementById('btn-search');
+    const btnSelectAll = document.getElementById('btn-select-all');
+    const btnClear = document.getElementById('btn-clear');
+    const emptyState = document.getElementById('empty-state');
+    const tableWrap = document.getElementById('results-table-wrap');
+    const resultsBody = document.getElementById('results-body');
+    const resultsCount = document.getElementById('results-count');
+    const loading = document.getElementById('loading');
+    const errorContainer = document.getElementById('error-container');
+
+    function getSelectedStates() {
+      return Array.from(document.querySelectorAll('#states-grid input:checked')).map(cb => cb.value);
+    }
+
+    btnSelectAll.addEventListener('click', () => {
+      statesGrid.querySelectorAll('input').forEach(cb => { cb.checked = true; });
+    });
+
+    btnClear.addEventListener('click', () => {
+      statesGrid.querySelectorAll('input').forEach(cb => { cb.checked = false; });
+    });
+
+    function showLoading(show) {
+      loading.style.display = show ? 'flex' : 'none';
+      // Do not hide the table or empty state while loading — keeps current results visible and avoids glitching
+      if (!show) {
+        emptyState.style.display = tableWrap.style.display === 'block' ? 'none' : 'block';
+      }
+      if (show) errorContainer.innerHTML = '';
+      btnSearch.disabled = !!show;
+    }
+
+    function showError(msg) {
+      errorContainer.innerHTML = '<div class="error-msg">' + escapeHtml(msg) + '</div>';
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function renderResults(data) {
+      if (!data || !data.length) {
+        emptyState.style.display = 'block';
+        emptyState.querySelector('p').textContent = 'No laws found for the selected states. Change the checkboxes and click Search NCSL to try again.';
+        tableWrap.style.display = 'none';
+        resultsCount.textContent = '';
+        return;
+      }
+      emptyState.style.display = 'none';
+      tableWrap.style.display = 'block';
+      resultsCount.textContent = data.length + ' law' + (data.length !== 1 ? 's' : '') + ' listed — stays until you change states and search again';
+      resultsBody.innerHTML = data.map(row => `
+        <tr>
+          <td class="case-num">${escapeHtml(row.case_number || '—')}</td>
+          <td class="title">${escapeHtml(row.title || '—')}</td>
+          <td class="year">${escapeHtml(row.year || '—')}</td>
+          <td class="status">${escapeHtml(row.status || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    // On load: show laws from saved ncsl_results.html (no scrape)
+    (async function loadLastResults() {
+      try {
+        const res = await fetch('/api/last-results');
+        const json = await res.json();
+        if (json.ok && json.data && json.data.length > 0) {
+          renderResults(json.data);
+        }
+      } catch (e) {}
+    })();
+
+    btnSearch.addEventListener('click', async () => {
+      const states = getSelectedStates();
+      if (states.length === 0) {
+        showError('Please select at least one state.');
+        return;
+      }
+      showLoading(true);
+      try {
+        const res = await fetch('/api/scrape', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ states }),
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          showError(json.error || 'Scrape failed');
+          showLoading(false);
+          return;
+        }
+        renderResults(json.data || []);
+        if (json.error) showError(json.error);
+      } catch (e) {
+        showError('Request failed: ' + e.message);
+        if (!resultsBody.innerHTML) renderResults([]);
+      }
+      showLoading(false);
+    });
+  </script>
+</body>
+</html>
